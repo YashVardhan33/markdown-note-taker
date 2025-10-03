@@ -1,0 +1,89 @@
+<div class="editor-container" [class.dark-theme]="isDarkTheme" [class.fullscreen]="isFullscreen">
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <h2 class="app-title">📝 Markdown Notes</h2>
+      <div class="stats-badge" *ngIf="showStats">
+        <span title="Word count">{{ wordCount }} words</span>
+        <span class="separator">•</span>
+        <span title="Character count">{{ charCount }} chars</span>
+      </div>
+    </div>
+    <div class="toolbar-right">
+      <button class="toolbar-btn" (click)="importMarkdown()" title="Import Markdown File">
+        📥 Import
+      </button>
+      <button class="toolbar-btn" (click)="clearContent()" title="Clear All Content">
+        🗑️ Clear
+      </button>
+      <button class="toolbar-btn" (click)="toggleStats()" title="Toggle Statistics">
+        📊 Stats
+      </button>
+      <button class="toolbar-btn" (click)="toggleFullscreen()" title="Toggle Fullscreen">
+        <span *ngIf="!isFullscreen">⛶</span>
+        <span *ngIf="isFullscreen">⛶</span>
+        {{ isFullscreen ? 'Exit' : 'Full' }}
+      </button>
+      <button class="toolbar-btn" (click)="toggleTheme()" title="Toggle Theme">
+        <span *ngIf="!isDarkTheme">🌙</span>
+        <span *ngIf="isDarkTheme">☀️</span>
+        {{ isDarkTheme ? 'Light' : 'Dark' }}
+      </button>
+      <button class="toolbar-btn" (click)="exportAsMarkdown()" title="Export as Markdown">
+        📑 MD
+      </button>
+      <button class="toolbar-btn" (click)="exportAsPDF()" title="Export as PDF">
+        📄 PDF
+      </button>
+      <button class="toolbar-btn" (click)="exportAsWord()" title="Export as Word">
+        📝 Word
+      </button>
+      <button class="toolbar-btn" (click)="copyRenderedHTML()" title="Copy Rendered HTML">
+        📋 HTML
+      </button>
+    </div>
+  </div>
+
+  <div class="content-area">
+    <div class="editor-wrapper">
+      <div
+        #editor
+        class="editor"
+        contenteditable="true"
+        (input)="onInput($event)"
+        (keydown)="onKeyDown($event)"
+        spellcheck="false"
+      ></div>
+    </div>
+
+    <div class="preview-wrapper">
+      <div
+        #preview
+        class="preview markdown-body"
+        [innerHTML]="renderedContent"
+      ></div>
+    </div>
+  </div>
+
+  <!-- Command Menu -->
+  <div
+    *ngIf="showCommandMenu"
+    class="command-menu"
+    [style.top.px]="commandMenuPosition.top"
+    [style.left.px]="commandMenuPosition.left"
+  >
+    <div
+      *ngFor="let command of filteredCommands; let i = index"
+      class="command-item"
+      [class.selected]="i === selectedCommandIndex"
+      (click)="executeCommand(command)"
+      (mouseenter)="selectCommand(i)"
+    >
+      <span class="command-icon">{{ command.icon }}</span>
+      <span class="command-label">{{ command.label }}</span>
+    </div>
+    <div *ngIf="filteredCommands.length === 0" class="command-item no-results">
+      No commands found
+    </div>
+  </div>
+</div>
